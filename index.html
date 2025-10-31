@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="">
+<head>
+  <meta charset="utf-8" />
+  <title></title>
+  <meta name="description" content="" />
+  <meta name="keywords" content="" />
+  <meta name="author" content="" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+  <link href="styles/coffee.css" rel="stylesheet" />
+
+  <script src="jScripts/coffee.js" type="text/javascript">  </script>
+</head>
+<body>
+  <div id="container">
+    <form id="coffeeForm">
+
+      <h1>ברוכים הבאים למכונת הקפה! נתחיל בבחירת הקפה שלך ☕</h1>
+
+      <div class="two-pane">
+        <div class="controls">
+
+          <!-- פרטים אישיים -->
+          <div class="field">
+            <label>לפני שנתחיל אנא מלאו את פרטיכם</label>
+            <label>מספר חבר מועדון</label>
+            <input id="memberId" type="text" placeholder="נא להקליד 9 ספרות" oninput="validateFormEnableButton()">
+          </div>
+
+          <div class="field two-cols">
+            <div>
+              <label>שם פרטי</label>
+              <input id="firstName" type="text" placeholder="נא להקליד שם פרטי" oninput="validateFormEnableButton()">
+              <small>יש להזין 2 תווים ומעלה</small>
+            </div>
+            <div>
+              <label>שם משפחה</label>
+              <input id="lastName" type="text" placeholder="נא להקליד שם משפחה" oninput="validateFormEnableButton()">
+              <small>יש להזין 2 תווים ומעלה</small>
+            </div>
+          </div>
+
+          <!-- בחירת סוג קפה -->
+          <div class="field">
+            <p>איזה בסיס קפה בא לך?</p>
+            <label><input type="radio" name="coffee" onclick="selectCoffee('espresso', 'אספרסו')"> אספרסו</label>
+            <label><input type="radio" name="coffee" onclick="selectCoffee('americano', 'אמריקנו')"> אמריקנו</label>
+            <label><input type="radio" name="coffee" onclick="selectCoffee('cappuccino', 'קפוצ׳ינו')"> קפוצ׳ינו</label>
+            <label><input type="radio" name="coffee" onclick="selectCoffee('latte', 'לאטה')"> לאטה</label>
+            <label><input type="radio" name="coffee" onclick="selectCoffee('mocca', 'מוקה')"> מוקה</label>
+          </div>
+
+          <!-- בחירת סוג חלב -->
+          <div class="field">
+            <p>איזה סוג חלב תרצה?</p>
+            <label><input type="radio" name="milk" onclick="selectMilk('regular', 'רגיל')"> רגיל</label>
+            <label><input type="radio" name="milk" onclick="selectMilk('oat', 'שיבולת שועל')"> שיבולת שועל</label>
+            <label><input type="radio" name="milk" onclick="selectMilk('almond', 'שקדים')"> שקדים</label>
+            <label><input type="radio" name="milk" onclick="selectMilk('soy', 'סויה')"> סויה</label>
+            <label><input type="radio" name="milk" onclick="selectMilk('none', 'בלי חלב')"> בלי חלב</label>
+            <small>סוג החלב לא משנה את התמונה</small>
+          </div>
+
+          <!-- בחירת כמות הסוכר -->
+          <div class="field">
+            <p>כמה סוכר תרצה?</p>
+            <label><input type="radio" name="sugar" onclick="selectSugar('0', 'בלי סוכר')"> בלי סוכר</label>
+            <label><input type="radio" name="sugar" onclick="selectSugar('1', 'קוביה אחת')"> קוביה אחת</label>
+            <label><input type="radio" name="sugar" onclick="selectSugar('2', 'שתיים')"> שתיים</label>
+            <label><input type="radio" name="sugar" onclick="selectSugar('3', 'שלוש')"> שלוש</label>
+          </div>
+
+          <!-- בחירת תוספות רב ברירתית -->
+          <div class="field">
+            <p>תוספות מפנקות</p>
+            <label><input type="checkbox" id="cinnamonBox" onclick="toggleTopping('cinnamonBox', 'cinnamon', 'קינמון')"> קינמון</label>
+            <label><input type="checkbox" id="iceCreamBox" onclick="toggleTopping('iceCreamBox', 'vanilla-ice-cream', 'גלידת וניל')"> גלידת וניל</label>
+            <label><input type="checkbox" id="syrupBox" onclick="toggleTopping('syrupBox', 'vanilla-syrup', 'סירופ וניל')"> סירופ וניל</label>
+            <label><input type="checkbox" id="creamBox" onclick="toggleTopping('creamBox', 'whipped-cream', 'קצפת')"> קצפת</label>
+          </div>
+
+        </div>
+
+        <!-- הטמעת תמונות בדף -->
+        <div class="image-pane">
+          <div class="image-stack">
+            
+<!--           תמונות הבסיסים מבין 2 אופציות-->
+            <img id="base-espresso" src="img/coffee espresso base.png" alt="בסיס אספרסו">
+            <img id="base-milk" src="img/coffee milk base.png" alt="בסיס חלב">
+
+<!--            תמונות הסוכר עבור בסיס אספרסו -->
+            <img id="sugar-espresso-1" src="img/espresso sugar 1.png" alt="סוכר אספרסו 1">
+            <img id="sugar-espresso-2" src="img/espresso sugar 2.png" alt="סוכר אספרסו 2">
+            <img id="sugar-espresso-3" src="img/espresso sugar 3.png" alt="סוכר אספרסו 3">
+
+<!--           תמונות הסוכר עבור בסיס חלב-->
+            <img id="sugar-milk-1" src="img/milk sugar 1.png" alt="סוכר חלב 1">
+            <img id="sugar-milk-2" src="img/milk sugar 2.png" alt="סוכר חלב 2">
+            <img id="sugar-milk-3" src="img/milk sugar 3.png" alt="סוכר חלב 3">
+
+<!--            תמונות התוספות עבור בסיס אספרסו-->
+            <img id="topping-espresso-cinnamon" src="img/espresso cinnamon.png" alt="קינמון אספרסו">
+            <img id="topping-espresso-vanilla-ice-cream" src="img/espresso icecream.png" alt="גלידה אספרסו">
+            <img id="topping-espresso-vanilla-syrup" src="img/espresso syrup.png" alt="סירופ אספרסו">
+            <img id="topping-espresso-whipped-cream" src="img/espresso whipped cream.png" alt="קצפת אספרסו">
+
+            
+<!--            תמונות התוספות עבור בסיס חלב-->
+            <img id="topping-milk-cinnamon" src="img/milk cinnamon.png" alt="קינמון חלב">
+            <img id="topping-milk-vanilla-ice-cream" src="img/milk icecream.png" alt="גלידה חלב">
+            <img id="topping-milk-vanilla-syrup" src="img/milk syrup.png" alt="סירופ חלב">
+            <img id="topping-milk-whipped-cream" src="img/milk whipped cream.png" alt="קצפת חלב">
+          </div>
+        </div>
+      </div>
+
+<!--      כפתור שליחה-->
+      <button type="button" id="brewButton" onclick="showSummary()" disabled style="opacity: 0.5;">
+        בואו נחלוט את הקפה!
+      </button>
+
+    </form>
+
+    <!-- חלון סיכום -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h2>סיכום ההזמנה שלך</h2>
+        <div id="orderSummary"></div>
+        <button onclick="closeOverlay()">סגור</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

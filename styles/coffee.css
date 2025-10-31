@@ -1,0 +1,202 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    background: #F7EBD3;
+    font-family: 'Heebo', sans-serif;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+#container {
+    width: 1024px;
+    max-width: 100%;
+    padding: 24px;
+}
+
+/* כותרת */
+h1 {
+    margin: 0 0 24px;
+}
+
+
+/* פריסת שתי העמודות */
+.two-pane {
+    display: flex;
+    gap: 32px;
+}
+
+.controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+/* עיצוב הטופס */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* שדות */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.field p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.field small {
+    color: #6b5b3a;
+    font-size: 12px;
+}
+
+/* שדה עם שני עמודות */
+.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* שדות טקסט */
+input[type="text"] {
+    padding: 10px 12px;
+    border: 1px solid #c9b99a;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+}
+
+#memberId {
+    width: 150px;
+}
+
+
+
+.controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* תמונות הקפה */
+.image-pane {
+    width: 320px;
+    position: sticky;
+    top: 16px;
+}
+
+.image-stack {
+    position: relative;
+    width: 320px;
+    height: 320px;
+}
+
+/*transition הוא smart  animate להופעת התמונה*/
+.image-stack img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* כפתור שליחה */
+#brewButton {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #7c5a2d;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+#brewButton:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+#brewButton:disabled {
+    cursor: not-allowed;
+}
+
+/* חלון סיכום */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /*שכבה כהה  ושקופה חלקית שמחשיכה את המסך*/
+    background: rgba(0, 0, 0, 0.7);   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    /*האוברליי שקוף  ולא פעיל*/
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+/*כאן באוברליי הופך לגלוי*/
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/*מאפייני החלון הלבן במרכז*/
+.overlay-content {
+    background: #fff;
+    padding: 32px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+}
+
+.overlay-content h2 {
+    margin-top: 0;
+    color: #7c5a2d;
+}
+
+#orderSummary {
+    text-align: right;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.overlay-content button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #7c5a2d;
+    color: #fff;
+    font-size: 16px;
+    /*הופך את  סימון העכבר לסימון יד כדי להראות שלחיץ*/
+    cursor: pointer;
+}
+
+/*מצב ריחוף*/
+.overlay-content button:hover {
+    opacity: 0.9;
+}
